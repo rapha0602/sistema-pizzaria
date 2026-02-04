@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cadastro - ClickPizza</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <h1>Criar Conta</h1>
+  <nav class="menu-superior" id="menu-dinamico">
+    <!-- O menu será preenchido via JavaScript -->
+  </nav>
+  
+
+  <form id="form-cadastro">
+    <input type="text" id="nome" placeholder="Nome completo" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="senha" placeholder="Senha" required />
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <p id="resposta-cadastro"></p>
+  <a href="login.html">Já tem conta? Faça login</a>
+
+  <!-- O script deve vir aqui, no final -->
+  <script src="js/auth.js"></script>
+</body>
+<script>
+    const menu = document.getElementById('menu-dinamico');
+    const usuarioNome = localStorage.getItem('usuario_nome');
+    const usuarioId = localStorage.getItem('usuario_id');
+  
+    if (usuarioId && usuarioNome) {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href="carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <span style="color: white; margin-left: auto;">👤 Olá, ${usuarioNome}</span>
+        <button id="logout" style="background:none;border:none;color:#fff;cursor:pointer;margin-left:10px;">🚪 Sair</button>
+      `;
+  
+      document.getElementById('logout').addEventListener('click', () => {
+        localStorage.removeItem('usuario_id');
+        localStorage.removeItem('usuario_nome');
+        window.location.href = 'login.html';
+      });
+    } else {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href="carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <a href="login.html">🔐 Login</a>
+      `;
+    }
+  </script>
+  
+</html>

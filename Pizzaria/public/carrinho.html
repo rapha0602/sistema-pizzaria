@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrinho - ClickPizza</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<script>
+    const usuario_id = localStorage.getItem('usuario_id');
+    if (!usuario_id) {
+      alert('Você precisa estar logado para acessar esta página.');
+      window.location.href = 'login.html';
+    }
+  </script>
+  
+<body>
+  <h1>Seu Carrinho</h1>
+  <nav class="menu-superior" id="menu-dinamico">
+    <!-- O menu será preenchido via JavaScript -->
+  </nav>
+  
+  
+
+  <div id="itens-carrinho"></div>
+
+  <p><strong>Total: R$ <span id="total"></span></strong></p>
+
+  <button id="limpar-carrinho">Limpar Carrinho</button>
+
+  <button id="finalizar-pedido">Finalizar Pedido</button>
+
+  <p id="resposta"></p>
+
+  <a href="index.html">Voltar ao catálogo</a>
+
+  <script src="js/carrinho.js"></script>
+</body>
+<script>
+    const menu = document.getElementById('menu-dinamico');
+    const usuarioNome = localStorage.getItem('usuario_nome');
+    const usuarioId = localStorage.getItem('usuario_id');
+  
+    if (usuarioId && usuarioNome) {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href="carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <span style="color: white; margin-left: auto;">👤 Olá, ${usuarioNome}</span>
+        <button id="logout" style="background:none;border:none;color:#fff;cursor:pointer;margin-left:10px;">🚪 Sair</button>
+      `;
+  
+      document.getElementById('logout').addEventListener('click', () => {
+        localStorage.removeItem('usuario_id');
+        localStorage.removeItem('usuario_nome');
+        window.location.href = 'login.html';
+      });
+    } else {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href="carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <a href="login.html">🔐 Login</a>
+      `;
+    }
+  </script>
+  
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meus Pedidos - ClickPizza</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="menu-superior" id="menu-dinamico">
+    <!-- Menu será preenchido pelo JS -->
+  </nav>
+
+  <h1>📦 Meus Pedido</h1>
+
+  <div id="lista-pedidos" style="width: 100%; max-width: 1000px; padding: 20px;"></div>
+
+  <script src="js/acompanhamento.js"></script>
+
+  <!-- Menu dinâmico conforme login -->
+  <script>
+    const menu = document.getElementById('menu-dinamico');
+    const usuarioNome = localStorage.getItem('usuario_nome');
+    const usuarioId = localStorage.getItem('usuario_id');
+
+    if (usuarioId && usuarioNome) {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href="carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <s style="color: white; margin-left: auto;">👤 Olá, ${usuarioNome}</span>
+        <button id="logout" style="background:none;border:none;color:#fff;cursor:pointer;margin-left:10px;">🚪 Sair</button>
+      `;
+
+      document.getElementById('logout').addEventListener('click', () => {
+
+        localStorage.removeItem('usuario_id');
+        localStorage.removeItem('usuario_nome');
+        window.location.href = 'login.html';
+      });
+    } else {
+      menu.innerHTML = `
+        <a href="index.html">🍕 Catálogo</a>
+        <a href=carrinho.html">🛒 Carrinho</a>
+        <a href="acompanhamento.html">📦 Meus Pedidos</a>
+        <a href="login.html">🔐 Login</a>
+      `;
+    }
+  </script>
+</body>
+</htm```
+
+---
+
+✅ Ele usa o `acompanhamento.js` para buscar os pedidos com base no `usuario_id` e renderizar os cards.
+
+Se quiser, posso te mandar agora uma **versão estilizada do card de pedido** com status colorido e animações. Deseja isso?
